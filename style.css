@@ -1571,3 +1571,188 @@ a {
     }
 }
 
+
+/* =================================
+   BKP x EMIWAY ANIMATION PACK
+================================= */
+
+/* 1. BKP BACKGROUND WATERMARK */
+
+.hero::after {
+    content: "BKP";
+    position: absolute;
+    right: 4%;
+    top: 18%;
+    font-size: clamp(150px, 25vw, 350px);
+    font-weight: 1000;
+    letter-spacing: -20px;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(192,132,252,0.12);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 0;
+    animation: bkpFloat 7s ease-in-out infinite;
+}
+
+@keyframes bkpFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(-25px) rotate(2deg);
+        opacity: 0.9;
+    }
+}
+
+/* 2. EMIWAY GLITCH EFFECT */
+
+.hero h1 span {
+    animation: emiwayGlitch 3s infinite;
+}
+
+@keyframes emiwayGlitch {
+    0%, 90%, 100% {
+        text-shadow: none;
+        transform: translateX(0);
+    }
+    92% {
+        text-shadow: 3px 0 #a855f7, -3px 0 #00e5ff;
+        transform: translateX(2px);
+    }
+    94% {
+        text-shadow: -3px 0 #a855f7, 3px 0 #00e5ff;
+        transform: translateX(-2px);
+    }
+    96% {
+        text-shadow: none;
+        transform: translateX(0);
+    }
+}
+
+/* 3. FLOATING MUSIC CARD */
+
+.music-card {
+    animation: musicFloat 5s ease-in-out infinite;
+}
+
+@keyframes musicFloat {
+    0%, 100% {
+        transform: rotate(5deg) translateY(0);
+    }
+    50% {
+        transform: rotate(2deg) translateY(-15px);
+    }
+}
+
+.music-card:hover {
+    animation-play-state: paused;
+}
+
+/* 4. PURPLE GLOW PULSE */
+
+.visual-glow {
+    animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        opacity: 0.12;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 0.35;
+        transform: scale(1.2);
+    }
+}
+
+/* 5. ANIMATED EYEBROW */
+
+.eyebrow {
+    animation: textFlicker 4s infinite;
+}
+
+@keyframes textFlicker {
+    0%, 95%, 100% {
+        opacity: 1;
+    }
+    96% {
+        opacity: 0.4;
+    }
+    98% {
+        opacity: 0.8;
+    }
+}
+
+/* 6. PURPLE BUTTON GLOW */
+
+.primary-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-btn:hover {
+    box-shadow:
+        0 0 15px rgba(168,85,247,0.5),
+        0 0 35px rgba(168,85,247,0.3);
+}
+
+/* 7. FEATURE CARD LIGHT EFFECT */
+
+.feature-card,
+.lyrics-card {
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.feature-card:hover,
+.lyrics-card:hover {
+    box-shadow: 0 15px 40px rgba(168,85,247,0.12);
+}
+
+/* 8. SECTION HEADING */
+
+.section-heading h2,
+.music-heading h2,
+.section-top h2 {
+    transition: text-shadow 0.4s ease;
+}
+
+.section-heading h2:hover,
+.music-heading h2:hover,
+.section-top h2:hover {
+    text-shadow: 0 0 25px rgba(168,85,247,0.3);
+}
+
+/* 9. ANIMATED STATUS DOT */
+
+.status-dot {
+    animation: statusPulse 1.5s infinite;
+}
+
+@keyframes statusPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(168,85,247,0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(168,85,247,0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(168,85,247,0);
+    }
+}
+
+/* 10. REDUCED MOTION SUPPORT */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::after,
+    .hero h1 span,
+    .music-card,
+    .visual-glow,
+    .eyebrow,
+    .status-dot {
+        animation: none !important;
+    }
+}
